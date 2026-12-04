@@ -34,7 +34,7 @@ def render_console_report(
     """Render workstation telemetry and TCP port audit tables to the terminal."""
     console.print(
         Panel.fit(
-            "[bold cyan]NetPulseGuard[/bold cyan] — Workstation & Network Audit",
+            "[bold cyan]NetPulseGuard[/bold cyan] - Workstation & Network Audit",
             border_style="cyan",
         )
     )
