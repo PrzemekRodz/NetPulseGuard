@@ -4,9 +4,7 @@
 ![Asyncio](https://img.shields.io/badge/Asyncio-TCP_Scanner-2B5B84?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-**NetPulseGuard** is a lightweight, asynchronous CLI diagnostic tool for **workstation health monitoring** and **TCP port security auditing**. Built for **IT Support Specialists**, **System Administrators**, and **Junior SOC Analysts** to quickly inspect host telemetry and identify exposed services.
-
----
+**NetPulseGuard** is a lightweight, asynchronous CLI diagnostic tool for **workstation health monitoring** and **TCP port security auditing**. Built for IT Support, System Administration, and Junior SOC workflows to quickly inspect host telemetry and identify exposed services.
 
 ## Key Features
 
@@ -14,14 +12,12 @@
   - Collects OS version, architecture, logical CPU cores, CPU utilization, RAM consumption, and system uptime via `psutil`.
   - Evaluates mounted disk partitions against configurable warning (`85%`) and critical (`95%`) capacity thresholds.
 - **Asynchronous Port & Risk Scanner (`port_scanner.py`)**
-  - Uses `asyncio` with bounded concurrency (`asyncio.Semaphore`) for fast non-blocking TCP connection probes and latency measurements.
+  - Uses `asyncio` with bounded concurrency (`asyncio.Semaphore`) for non-blocking TCP connection probes and latency measurements.
   - Supports flexible port expressions (`22,80,443,8000-8010`) and built-in presets (`common`, `web`, `infra`).
   - Annotates detected services with baseline risk levels (`LOW`, `MEDIUM`, `HIGH`), flagging legacy unencrypted protocols like Telnet (`23`) or FTP (`21`).
 - **Rich Terminal Dashboard & JSON Export (`audit_exporter.py`)**
   - Displays structured status tables and alerts directly in the terminal using `rich`.
   - Exports machine-readable JSON audit snapshots for incident tickets or automated checks.
-
----
 
 ## Project Structure
 
@@ -38,8 +34,6 @@ NetPulseGuard/
     └── test_netpulse.py     # Unit tests (pytest)
 ```
 
----
-
 ## Installation
 
 ```bash
@@ -49,8 +43,6 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
----
 
 ## Usage Examples
 
@@ -65,17 +57,12 @@ python main.py --target 127.0.0.1 --preset web --export report.json
 python main.py --target 192.168.1.1 --ports 22,53,80,443,8000-8010 --skip-system
 ```
 
----
-
 ## Running Tests
 
 ```bash
 pytest -v
 ```
 
----
+## License
 
-## Author
-
-**Przemysław Rodziewicz** — [GitHub](https://github.com/CBDxSitz)  
-Licensed under the [MIT License](LICENSE).
+MIT License. See [LICENSE](LICENSE) for details.
